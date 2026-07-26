@@ -1,6 +1,6 @@
 from flask import Flask
 
-from repro.config import Config
+from app.config import Config
 
 def create_app(config = Config):
     app = Flask(__name__)

@@ -1,10 +1,13 @@
 from flask import Flask
 
 from app.config import Config
+from app.extensions import db
 
-def create_app(config = Config):
+
+def create_app(config=Config):
     app = Flask(__name__)
     app.config.from_object(config)
 
-    return app
+    db.init_app(app)
 
+    return app

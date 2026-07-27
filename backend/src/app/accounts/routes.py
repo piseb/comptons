@@ -11,4 +11,4 @@ bp = Blueprint("accounts", __name__, url_prefix="/accounts")
 def all():
     accounts = db.session.scalars(db.select(Account)).all()
     accounts_schema = AccountSchema(many=True)
-    return jsonify(accounts_schema.dump(accounts))
+    return jsonify(accounts_schema.dump(accounts)), 200

@@ -1,4 +1,6 @@
-from sqlalchemy import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.types import String
+
 from app.extensions import Base
 
 

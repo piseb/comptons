@@ -97,6 +97,16 @@ def test_create_account_note_has_max_length(client):
     assert r.status_code == 400
 
 
+def test_delete_account(client):
+    r = client.delete("/api/accounts/1")
+    assert r.status_code == 404
+
+    r = client.post("/api/accounts", json={"name": NAME_BASIC})
+    assert r.status_code == 201
+    r = client.delete("/api/accounts/1")
+    assert r.status_code == 204
+
+
 def test_all_account(client):
     r = client.get("/api/accounts")
     rj = r.get_json()

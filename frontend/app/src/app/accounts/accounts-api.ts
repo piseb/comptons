@@ -19,6 +19,10 @@ export class AccountsApi {
     return this.http.post<Account>(this.url, account);
   }
 
+  delete(id: string | number): Observable<null> {
+    return this.http.delete<null>(`${this.url}/${id}`);
+  }
+
   searchByName(name: string): Observable<Account> {
     return this.http.post<Account>(this.url + '/search', { name });
   }

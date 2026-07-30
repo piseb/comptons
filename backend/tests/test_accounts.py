@@ -95,3 +95,28 @@ def test_create_account_note_has_max_length(client):
         "/api/accounts", json={"name": "Autre", "note": "a" * (NOTE_MAX_LENGTH + 1)}
     )
     assert r.status_code == 400
+
+
+def test_all_account(client):
+    r = client.get("/api/accounts")
+    rj = r.get_json()
+    assert rj == []
+
+    r = client.post("/api/accounts", json={"name": NAME_BASIC})
+    assert r.status_code == 201
+    NAMEB = NAME_BASIC + "B"
+    r = client.post("/api/accounts", json={"name": NAMEB})
+    assert r.status_code == 201
+    r = client.get("/api/accounts")
+    rj = r.get_json()
+    assert rj[0]["name"] == NAME_BASIC
+    assert rj[1]["name"] == NAMEB
+
+
+def test_search_account(client):
+    r = client.post("api/accounts/search", json={"name": NAME_BASIC})
+    assert r.status_code == 404
+    r = client.post("/api/accounts", json={"name": NAME_BASIC})
+    assert r.status_code == 201
+    r = client.post("api/accounts/search", json={"name": NAME_BASIC})
+    assert r.status_code == 200

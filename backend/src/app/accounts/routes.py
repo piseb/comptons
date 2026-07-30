@@ -6,19 +6,34 @@ from app.accounts.schemas import AccountSchema
 from app.accounts.models import Account
 
 bp = Blueprint("accounts", __name__, url_prefix="/accounts")
+schema = AccountSchema()
 
 
 @bp.post("")
 def create() -> ResponseReturnValue:
-    schema = AccountSchema()
     account = schema.load(request.get_json())
     db.session.add(account)
     db.session.commit()
     return jsonify(schema.dump(account)), 201
 
 
+@bp.patch("/<int:account_id>")
+def update(account_id: int) -> ResponseReturnValue:
+    account = db.session.get(Account, account_id)
+    if account is None:
+        abort(404, "Account not found")
+
+    data = AccountSchema(partial=True, load_instance=False).load(request.get_json())
+
+    for field, value in data.items():
+        setattr(account, field, value)
+    db.session.commit()
+
+    return jsonify(schema.dump(account)), 200
+
+
 @bp.delete("/<int:account_id>")
-def delete_account(account_id: int) -> ResponseReturnValue:
+def delete(account_id: int) -> ResponseReturnValue:
     account = db.session.get(Account, account_id)
     if account is None:
         abort(404, "Account not found")

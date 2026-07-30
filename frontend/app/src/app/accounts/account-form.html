@@ -1,0 +1,70 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2 mat-dialog-title>{{ title }}</h2>
+
+  <mat-dialog-content class="mat-typography">
+    <mat-form-field class="w-full">
+      <mat-label>Nom du compte</mat-label>
+      <input matInput type="text" minlength="2" maxlength="50" formControlName="name" />
+      <mat-hint align="end">{{ name.value.length }} / 50</mat-hint>
+      @if (name.getRawValue()) {
+        <button matSuffix matIconButton aria-label="Clear" (click)="name.reset()">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+      @if (name.hasError('required')) {
+        <mat-error>Le nom est obligatoire.</mat-error>
+      }
+      @if (name.hasError('minlength')) {
+        <mat-error>Au moins 2 caractères.</mat-error>
+      }
+      @if (name.hasError('maxlength')) {
+        <mat-error>50 caractères maximum.</mat-error>
+      }
+      @if (name.hasError('nameTaken')) {
+        <mat-error>Ce nom est déjà utilisé.</mat-error>
+      }
+      @if (name.pending) {
+        <mat-hint>Vérification…</mat-hint>
+      }
+    </mat-form-field>
+
+    <mat-form-field class="w-full">
+      <mat-label>Numéro</mat-label>
+      <input matInput type="text" minlength="2" maxlength="50" formControlName="number" />
+      <mat-hint align="end">{{ number.value.length }} / 50</mat-hint>
+      @if (number.getRawValue()) {
+        <button matSuffix matIconButton aria-label="Clear" (click)="number.reset()">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+      @if (number.hasError('minlength')) {
+        <mat-error>Au moins 2 caractères.</mat-error>
+      }
+      @if (number.hasError('maxlength')) {
+        <mat-error>50 caractères maximum.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field class="w-full">
+      <mat-label>Note</mat-label>
+      <input matInput type="text" minlength="2" maxlength="50" formControlName="note" />
+      <mat-hint align="end">{{ note.value.length }} / 50</mat-hint>
+      @if (note.getRawValue()) {
+        <button matSuffix matIconButton aria-label="Clear" (click)="note.reset()">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+      @if (note.hasError('minlength')) {
+        <mat-error>Au moins 2 caractères.</mat-error>
+      }
+      @if (note.hasError('maxlength')) {
+        <mat-error>50 caractères maximum.</mat-error>
+      }
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button matButton type="submit">{{ submitLabel }}</button>
+    <button matButton mat-dialog-close>Annuler</button>
+  </mat-dialog-actions>
+</form>

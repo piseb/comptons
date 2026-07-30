@@ -1,1 +1,27 @@
-<p>accounts works!</p>
+<div class="w-3xl flex flex-col m-5">
+  @if (accounts.isLoading()) {
+    Chargement…
+  } @else if (accounts.value().length) {
+    <table mat-table [dataSource]="accounts.value()" class="shadow-lg">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Nom</th>
+        <td mat-cell *matCellDef="let account">{{ account.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="number">
+        <th mat-header-cell *matHeaderCellDef>Numéro</th>
+        <td mat-cell *matCellDef="let account">{{ account.number }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="note">
+        <th mat-header-cell *matHeaderCellDef>Note</th>
+        <td mat-cell *matCellDef="let account">{{ account.note }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  } @else {
+    Aucun compte
+  }
+</div>

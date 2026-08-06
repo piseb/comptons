@@ -19,6 +19,13 @@ export class AccountsApi {
     return this.http.post<Account>(this.url, account);
   }
 
+  update(
+    id: number,
+    account: Partial<Pick<Account, 'name' | 'number' | 'note'>>,
+  ): Observable<void> {
+    return this.http.patch<void>(`${this.url}/${id}`, account);
+  }
+
   delete(id: string | number): Observable<null> {
     return this.http.delete<null>(`${this.url}/${id}`);
   }

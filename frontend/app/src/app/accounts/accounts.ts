@@ -35,6 +35,15 @@ export class Accounts {
       });
   }
 
+  onEdit(account: Account) {
+    this.dialog
+      .open(AccountForm, { data: account })
+      .afterClosed()
+      .subscribe((updated) => {
+        if (updated) this.accounts.reload();
+      });
+  }
+
   onDelete(account: Account) {
     const id = account.id;
     this.accountsApi.delete(id).subscribe(() => this.accounts.reload());

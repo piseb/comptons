@@ -35,12 +35,17 @@ import { Account } from './account';
 export class AccountForm {
   private readonly accountsApi = inject(AccountsApi);
 
+  private readonly account = inject<Account | null>(MAT_DIALOG_DATA);
+
+  readonly title = this.account ? 'Modifier un compte' : 'Ajouter un compte';
+  readonly submitLabel = this.account ? 'Enregistrer' : 'Ajouter';
+
   private readonly nameUnique: AsyncValidatorFn = (control) => {
     const name = control.value?.trim();
-    if (!name) return of(null);
+    if (!name || name === this.account?.name) return of(null);
     return this.accountsApi.searchByName(name).pipe(
       map(() => ({ nameTaken: true })),
-      catchError((err: HttpErrorResponse) => (err.status === 404 ? of(null) : of(null))),
+      catchError(() => of(null)),
     );
   };
 
@@ -50,20 +55,18 @@ export class AccountForm {
     asyncValidators: [this.nameUnique],
     updateOn: 'blur',
   });
+
   readonly number = new FormControl('', {
     nonNullable: true,
     validators: [Validators.maxLength(256)],
   });
+
   readonly note = new FormControl('', {
     nonNullable: true,
     validators: [Validators.maxLength(256)],
   });
+
   readonly form = new FormGroup({ name: this.name, number: this.number, note: this.note });
-
-  private readonly account = inject<Account | null>(MAT_DIALOG_DATA);
-
-  readonly title = this.account ? 'Modifier un compte' : 'Ajouter un compte';
-  readonly submitLabel = this.account ? 'Enregistrer' : 'Ajouter';
 
   constructor() {
     if (this.account) {

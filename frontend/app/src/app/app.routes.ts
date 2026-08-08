@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import { Accounts } from './accounts/accounts';
+import { Parameters } from './parameters/parameters';
 
 export const routes: Routes = [
   {
-    path: 'accounts',
-    component: Accounts,
+    path: 'parameters',
+    component: Parameters,
   },
 ];

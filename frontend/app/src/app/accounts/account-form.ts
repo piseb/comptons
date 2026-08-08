@@ -13,7 +13,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { HttpErrorResponse } from '@angular/common/http';
-import { catchError, map, Observable, of } from 'rxjs';
+import { catchError, map, tap, Observable, of } from 'rxjs';
 import { AccountsApi } from './accounts-api';
 import { Account } from './account';
 
@@ -43,10 +43,9 @@ export class AccountForm {
   private readonly nameUnique: AsyncValidatorFn = (control) => {
     const name = control.value?.trim();
     if (!name || name === this.account?.name) return of(null);
-    return this.accountsApi.searchByName(name).pipe(
-      map(() => ({ nameTaken: true })),
-      catchError(() => of(null)),
-    );
+    return this.accountsApi
+      .searchByName(name)
+      .pipe(map((r) => !r.length ? null : { nameTaken: true }));
   };
 
   readonly name = new FormControl('', {

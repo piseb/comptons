@@ -168,7 +168,10 @@ def test_all_account(client):
 
 def test_search_account(client):
     r = client.post("api/accounts/search", json={"name": NAME})
-    assert r.status_code == 404
+    assert r.status_code == 200
+    rj = r.get_json()
+    assert rj == []
+
     r = client.post("/api/accounts", json={"name": NAME})
     assert r.status_code == 201
     r = client.post("api/accounts/search", json={"name": NAME})
